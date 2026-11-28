@@ -1,0 +1,14 @@
+{
+  "name": "מפת המספרים — נומרולוגיה אישית",
+  "short_name": "מפת המספרים",
+  "description": "מפה נומרולוגית אישית לפי שם ותאריך לידה",
+  "start_url": ".",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#F7F5FA",
+  "theme_color": "#5B2D8F",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
