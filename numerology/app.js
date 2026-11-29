@@ -25,6 +25,8 @@
   const num = n => (n ? n : "—");
   const info = n => C.numbers[n] || null;
   const ltr = s => `<bdi dir="ltr">${s}</bdi>`;
+  /* בתוך מסגרת (למשל תצוגה מוטמעת) הדפדפן לרוב חוסם הדפסה, אז לא מציעים אותה */
+  const canPrint = (() => { try { return window.top === window.self; } catch (e) { return false; } })();
 
   /* ---------- טופס פרטים ---------- */
   function options(from, to, selected, labelFn) {
@@ -115,7 +117,7 @@
     return `
       <div class="strip no-print">
         <span>מחושב עבור <strong>${esc(ch.person.name)}</strong> · ${ltr(fmtDate(ch.person))}</span>
-        <a class="btn ghost small" href="#/">${backLabel || "למפה המלאה"}</a>
+        <a class="btn ghost small" href="#">${backLabel || "למפה המלאה"}</a>
       </div>`;
   }
 
@@ -220,7 +222,7 @@
           <div class="actions no-print">
             <button class="btn primary" type="button" data-detail="lifePath">הפירוש המלא</button>
             <button class="btn" type="button" data-action="save"${saved ? " disabled" : ""}>${saved ? "נשמר בארכיון" : "שמירה בארכיון"}</button>
-            <button class="btn" type="button" data-action="print">הדפסה</button>
+            ${canPrint ? '<button class="btn" type="button" data-action="print">הדפסה</button>' : ""}
             <button class="btn ghost" type="button" data-action="new">מפה חדשה</button>
           </div>
         </div>
@@ -262,9 +264,9 @@
             <div><span class="mini-num alt">${cur.challenge}</span><div><strong>האתגר שמלווה אותה</strong><p>${challengeText(cur.challenge)}</p></div></div>
           </div>
           <div class="links no-print">
-            <a class="btn" href="#/ages">כל הגילאים המשמעותיים</a>
-            <a class="btn" href="#/karma">שיעורים קרמיים${ch.lessons.length || ch.debts.length ? ` (${ch.lessons.length + ch.debts.length})` : ""}</a>
-            <a class="btn" href="#/couple">התאמה זוגית</a>
+            <a class="btn" href="#ages">כל הגילאים המשמעותיים</a>
+            <a class="btn" href="#karma">שיעורים קרמיים${ch.lessons.length || ch.debts.length ? ` (${ch.lessons.length + ch.debts.length})` : ""}</a>
+            <a class="btn" href="#couple">התאמה זוגית</a>
           </div>
         </div>
       </section>`;
@@ -510,6 +512,8 @@
   });
 
   document.addEventListener("click", e => {
+    const skip = e.target.closest(".skip");
+    if (skip) { e.preventDefault(); app.focus(); return; }
     const t = e.target.closest("[data-detail],[data-cycle],[data-action],[data-close]");
     if (!t) { if (e.target === dialog) closeDetail(); return; }
     if (t.hasAttribute("data-close")) return closeDetail();
@@ -530,7 +534,7 @@
     } else if (act === "open" && archive[i]) {
       current = archive[i];
       store.set("nm.current", current);
-      location.hash = "#/";
+      location.hash = "";
     } else if (act === "delete" && archive[i]) {
       archive.splice(i, 1);
       store.set("nm.archive", archive);

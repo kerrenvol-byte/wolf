@@ -4,7 +4,7 @@
 <!-- קובץ שנבנה אוטומטית מ-numerology/ על ידי build-offline.js. לא לערוך ידנית. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מפת המספרים — נומרולוגיה אישית</title>
+<title>מפת המספרים</title>
 <meta name="description" content="מפה נומרולוגית אישית לפי שם ותאריך לידה: שביל הגורל, מספרי הליבה, התאמה זוגית, גילאים משמעותיים ושיעורים קרמיים.">
 <meta name="theme-color" content="#5B2D8F">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiM1QjJEOEYiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNFOURBRkIiPgogICAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyNSIgcj0iMTQuNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI1IiByPSI4LjUiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIuNiIvPgogIDwvZz4KICA8ZyBmaWxsPSIjRTlEQUZCIj4KICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMTAuNSIgcj0iMi44Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNi42IiBjeT0iMzIuMyIgcj0iMi4yIi8+CiAgICA8Y2lyY2xlIGN4PSIxMS40IiBjeT0iMzIuMyIgcj0iMi4yIi8+CiAgICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI1IiByPSIyLjQiLz4KICA8L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
@@ -30,7 +30,7 @@
   --accent: #5B2D8F; --accent-ink: #FFFFFF; --accent-soft: #F1EAFA;
   --warm: #B4491C; --warm-soft: #FFF1E9; --brand: #B18AE8;
   --shadow: 0 1px 2px rgba(26, 21, 35, .05), 0 6px 24px rgba(26, 21, 35, .05);
-  --r: 16px;
+  --r: 16px; color-scheme: light;
   --display: "Frank Ruhl Libre", "David", "Times New Roman", serif;
   --body: "Heebo", -apple-system, "Segoe UI", "SF Hebrew", Roboto, "Noto Sans Hebrew", sans-serif;
 }
@@ -40,10 +40,11 @@
     --line: #2E2440; --line2: #403254;
     --accent: #B48BEA; --accent-ink: #170D24; --accent-soft: #2C2040;
     --warm: #FF9E6B; --warm-soft: #33221A; --brand: #C9A6F2;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35); color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark;
   --canvas: #141019; --surface: #1E1728; --ink: #F0EAF7; --ink2: #B5ABC4; --ink3: #8B809C;
   --line: #2E2440; --line2: #403254;
   --accent: #B48BEA; --accent-ink: #170D24; --accent-soft: #2C2040;
@@ -69,11 +70,12 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
 bdi { unicode-bidi: isolate; }
 
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--canvas); }
 .skip { position: absolute; inset-inline-start: 8px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 20; }
 .skip:focus { top: 8px; }
 
 /* ---------- כותרת עליונה ---------- */
-.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-in { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
 .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); flex: none; }
 .brand-mark { width: 30px; height: 30px; color: var(--accent); }
@@ -315,17 +317,17 @@ dialog .x:hover { color: var(--accent); }
 <a class="skip" href="#app">דילוג לתוכן</a>
 <header class="top no-print">
   <div class="top-in">
-    <a href="#/" class="brand" aria-label="מפת המספרים – דף הבית">
+    <a href="#" class="brand" aria-label="מפת המספרים – דף הבית">
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="24" cy="5" r="3.4" fill="currentColor"/><circle cx="40.5" cy="33.5" r="2.6" fill="currentColor"/><circle cx="7.5" cy="33.5" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
       <span class="brand-name">מפת המספרים</span>
     </a>
     <nav id="nav" aria-label="ניווט ראשי">
-      <a href="#/" data-nav="">המפה שלי</a>
-      <a href="#/couple" data-nav="couple">התאמה זוגית</a>
-      <a href="#/ages" data-nav="ages">גילאים משמעותיים</a>
-      <a href="#/karma" data-nav="karma">שיעורים קרמיים</a>
-      <a href="#/archive" data-nav="archive">ארכיון</a>
-      <a href="#/method" data-nav="method">שיטת החישוב</a>
+      <a href="#" data-nav="">המפה שלי</a>
+      <a href="#couple" data-nav="couple">התאמה זוגית</a>
+      <a href="#ages" data-nav="ages">גילאים משמעותיים</a>
+      <a href="#karma" data-nav="karma">שיעורים קרמיים</a>
+      <a href="#archive" data-nav="archive">ארכיון</a>
+      <a href="#method" data-nav="method">שיטת החישוב</a>
     </nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="החלפת מצב תצוגה בהיר/כהה">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -337,7 +339,7 @@ dialog .x:hover { color: var(--accent); }
 
 <footer class="foot no-print">
   <p>מפת המספרים היא כלי להתבוננות ולהשראה. היא אינה תחליף לייעוץ מקצועי – רפואי, נפשי, משפטי או כלכלי.</p>
-  <p>הנתונים שהזנתם נשמרים בדפדפן שלכם בלבד ואינם נשלחים לשום שרת. <a href="#/method">איך זה מחושב?</a></p>
+  <p>הנתונים שהזנתם נשמרים בדפדפן שלכם בלבד ואינם נשלחים לשום שרת. <a href="#method">איך זה מחושב?</a></p>
 </footer>
 
 <dialog id="detail" aria-labelledby="detailTitle">
@@ -798,6 +800,8 @@ window.NUM_CONTENT = {
   const num = n => (n ? n : "—");
   const info = n => C.numbers[n] || null;
   const ltr = s => `<bdi dir="ltr">${s}</bdi>`;
+  /* בתוך מסגרת (למשל תצוגה מוטמעת) הדפדפן לרוב חוסם הדפסה, אז לא מציעים אותה */
+  const canPrint = (() => { try { return window.top === window.self; } catch (e) { return false; } })();
 
   /* ---------- טופס פרטים ---------- */
   function options(from, to, selected, labelFn) {
@@ -888,7 +892,7 @@ window.NUM_CONTENT = {
     return `
       <div class="strip no-print">
         <span>מחושב עבור <strong>${esc(ch.person.name)}</strong> · ${ltr(fmtDate(ch.person))}</span>
-        <a class="btn ghost small" href="#/">${backLabel || "למפה המלאה"}</a>
+        <a class="btn ghost small" href="#">${backLabel || "למפה המלאה"}</a>
       </div>`;
   }
 
@@ -993,7 +997,7 @@ window.NUM_CONTENT = {
           <div class="actions no-print">
             <button class="btn primary" type="button" data-detail="lifePath">הפירוש המלא</button>
             <button class="btn" type="button" data-action="save"${saved ? " disabled" : ""}>${saved ? "נשמר בארכיון" : "שמירה בארכיון"}</button>
-            <button class="btn" type="button" data-action="print">הדפסה</button>
+            ${canPrint ? '<button class="btn" type="button" data-action="print">הדפסה</button>' : ""}
             <button class="btn ghost" type="button" data-action="new">מפה חדשה</button>
           </div>
         </div>
@@ -1035,9 +1039,9 @@ window.NUM_CONTENT = {
             <div><span class="mini-num alt">${cur.challenge}</span><div><strong>האתגר שמלווה אותה</strong><p>${challengeText(cur.challenge)}</p></div></div>
           </div>
           <div class="links no-print">
-            <a class="btn" href="#/ages">כל הגילאים המשמעותיים</a>
-            <a class="btn" href="#/karma">שיעורים קרמיים${ch.lessons.length || ch.debts.length ? ` (${ch.lessons.length + ch.debts.length})` : ""}</a>
-            <a class="btn" href="#/couple">התאמה זוגית</a>
+            <a class="btn" href="#ages">כל הגילאים המשמעותיים</a>
+            <a class="btn" href="#karma">שיעורים קרמיים${ch.lessons.length || ch.debts.length ? ` (${ch.lessons.length + ch.debts.length})` : ""}</a>
+            <a class="btn" href="#couple">התאמה זוגית</a>
           </div>
         </div>
       </section>`;
@@ -1283,6 +1287,8 @@ window.NUM_CONTENT = {
   });
 
   document.addEventListener("click", e => {
+    const skip = e.target.closest(".skip");
+    if (skip) { e.preventDefault(); app.focus(); return; }
     const t = e.target.closest("[data-detail],[data-cycle],[data-action],[data-close]");
     if (!t) { if (e.target === dialog) closeDetail(); return; }
     if (t.hasAttribute("data-close")) return closeDetail();
@@ -1303,7 +1309,7 @@ window.NUM_CONTENT = {
     } else if (act === "open" && archive[i]) {
       current = archive[i];
       store.set("nm.current", current);
-      location.hash = "#/";
+      location.hash = "";
     } else if (act === "delete" && archive[i]) {
       archive.splice(i, 1);
       store.set("nm.archive", archive);

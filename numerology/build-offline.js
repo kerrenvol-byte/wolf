@@ -40,3 +40,22 @@ if (leftover) throw new Error("נשארו הפניות לקבצים חיצוני
 html = html.replace("<head>", "<head>\n<!-- קובץ שנבנה אוטומטית מ-numerology/ על ידי build-offline.js. לא לערוך ידנית. -->");
 fs.writeFileSync(path.join(dir, OUT), html);
 console.log(`נוצר ${OUT} (${Math.round(Buffer.byteLength(html) / 1024)}KB)`);
+
+/* --page <קובץ>: גרסה לדף מארח שעוטף את התוכן בעצמו (בלי doctype/html/head/body).
+   כיוון הכתיבה והשפה נקבעים בסקריפט, כי אין תגית html משלנו. */
+const pageArg = process.argv.indexOf("--page");
+if (pageArg > 0) {
+  const target = process.argv[pageArg + 1];
+  if (!target) throw new Error("חסר נתיב אחרי --page");
+  const body = html
+    .replace(/<!doctype html>\s*/i, "")
+    .replace(/<html[^>]*>\s*/i, "")
+    .replace(/<\/?head>\s*/gi, "")
+    .replace(/<\/?body>\s*/gi, "")
+    .replace(/<\/html>\s*$/i, "")
+    .replace(/<meta charset[^>]*>\s*/i, "")
+    .replace(/<meta name="viewport"[^>]*>\s*/i, "")
+    .replace(/(<title>[^<]*<\/title>)/, '$1\n<script>document.documentElement.lang = "he"; document.documentElement.dir = "rtl";</script>');
+  fs.writeFileSync(target, body);
+  console.log(`נוצר ${target} (${Math.round(Buffer.byteLength(body) / 1024)}KB)`);
+}
