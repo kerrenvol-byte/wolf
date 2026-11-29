@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מפת המספרים</title>
+<meta name="description" content="מפה נומרולוגית אישית לפי שם ותאריך לידה: שביל הגורל, מספרי הליבה, התאמה זוגית, גילאים משמעותיים ושיעורים קרמיים.">
+<meta name="theme-color" content="#5B2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+<script>
+  /* קובעים ערכת צבעים לפני הציור הראשון כדי למנוע הבהוב */
+  try { var t = JSON.parse(localStorage.getItem("nm.theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#app">דילוג לתוכן</a>
+<header class="top no-print">
+  <div class="top-in">
+    <a href="#" class="brand" aria-label="מפת המספרים – דף הבית">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="24" cy="5" r="3.4" fill="currentColor"/><circle cx="40.5" cy="33.5" r="2.6" fill="currentColor"/><circle cx="7.5" cy="33.5" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+      <span class="brand-name">מפת המספרים</span>
+    </a>
+    <nav id="nav" aria-label="ניווט ראשי">
+      <a href="#" data-nav="">המפה שלי</a>
+      <a href="#couple" data-nav="couple">התאמה זוגית</a>
+      <a href="#ages" data-nav="ages">גילאים משמעותיים</a>
+      <a href="#karma" data-nav="karma">שיעורים קרמיים</a>
+      <a href="#archive" data-nav="archive">ארכיון</a>
+      <a href="#method" data-nav="method">שיטת החישוב</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="החלפת מצב תצוגה בהיר/כהה">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot no-print">
+  <p>מפת המספרים היא כלי להתבוננות ולהשראה. היא אינה תחליף לייעוץ מקצועי – רפואי, נפשי, משפטי או כלכלי.</p>
+  <p>הנתונים שהזנתם נשמרים בדפדפן שלכם בלבד ואינם נשלחים לשום שרת. <a href="#method">איך זה מחושב?</a></p>
+</footer>
+
+<dialog id="detail" aria-labelledby="detailTitle">
+  <button class="x" type="button" data-close aria-label="סגירה">×</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<script src="engine.js?v=1"></script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
